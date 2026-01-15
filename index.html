@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap');
+
+  body {
+    background-color: #eef2f7;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .visual-grammar-container {
+    width: 100%;
+    max-width: 950px;
+  }
+
+  .visual-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+  }
+
+  /* --- CABECERAS --- */
+  .visual-table th {
+    text-align: left;
+    padding: 10px 15px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .head-icon { font-size: 1.4em; margin-right: 6px; vertical-align: middle; }
+  .head-text-en { font-weight: 800; vertical-align: middle; }
+  .head-text-es {
+    display: block; font-size: 0.75em; text-transform: none; color: #95a5a6; margin-top: 4px; font-weight: 600; margin-left: 32px;
+  }
+
+  /* --- COLORES DE CABECERA --- */
+  /* Columna 1: Azul (Auxiliar) */
+  .th-aux { color: #2d55ff; } 
+  /* Columna 2: Naranja (Sujeto) */
+  .th-sub { color: #d35400; } 
+  /* Columna 3: Rosa (Verbo Principal) */
+  .th-verb { color: #e91e63; } 
+  /* Columna 4: Verde (Respuestas) */
+  .th-ans { color: #27ae60; }
+
+  /* --- ESTILOS DE TARJETAS (FILAS) --- */
+  .card-row td {
+    background: #fff;
+    padding: 18px 20px;
+    vertical-align: middle;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.04);
+  }
+
+  /* Borde izquierdo AZUL (Auxiliar) */
+  .card-row td:first-child {
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-left: 6px solid #2d55ff; /* Azul fuerte para Did */
+  }
+  .card-row td:last-child {
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+
+  /* --- CONTENIDO DE CELDAS --- */
+  /* 1. Auxiliar (Did) */
+  .aux-text { font-size: 1.3em; font-weight: 800; color: #2d55ff; }
+
+  /* 2. Sujeto (Píldora Naranja) */
+  .subject-pill {
+    background-color: #fef5e6; color: #d35400;
+    padding: 6px 12px; border-radius: 20px; font-weight: 700;
+  }
+
+  /* 3. Verbo Principal (Píldora Rosa) */
+  .verb-highlight-pill {
+    background-color: #fad2e1; color: #c2185b;
+    padding: 6px 12px; border-radius: 20px; font-weight: 800;
+    display: inline-block; margin-right: 5px;
+  }
+  .rest-sentence { color: #7f8c8d; font-weight: 600; }
+
+  /* --- RESPUESTAS CORTAS (Solución Anti-Espacios) --- */
+  .short-ans-container {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  
+  .ans-item { 
+    font-weight: 700; font-size: 0.9em; display: block; margin-bottom: 4px;
+  }
+  
+  .ans-icon { margin-right: 6px; vertical-align: middle; }
+  .ans-yes { color: #27ae60; }
+  .ans-no { color: #c0392b; }
+  
+  /* MARGEN FORZADO PARA SEPARAR EL VERBO */
+  .ans-aux-match { 
+      text-decoration: underline; 
+      text-decoration-thickness: 2px;
+      margin-left: 6px !important; /* Separación obligatoria */
+  }
+
+  /* --- INTERACTIVIDAD (HOVERS) --- */
+  .card-row:hover td {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px rgba(45, 85, 255, 0.15); /* Sombra azulada */
+    border-top-color: #e0e6ed;
+    border-bottom-color: #e0e6ed;
+  }
+
+  /* El Hover en la Columna 1 ilumina la respuesta */
+  .card-row:has(td:first-child:hover) td:last-child {
+    background-color: #d4edda !important;
+    transform: scale(1.03);
+    box-shadow: 0 0 0 3px #27ae60 inset;
+  }
+  .card-row:has(td:first-child:hover) .ans-aux-match {
+       font-weight: 900; background-color: rgba(39, 174, 96, 0.2);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body { padding: 10px; }
+    .visual-table th { padding: 5px; }
+    .head-text-es { margin-left: 0; }
+    .card-row td { padding: 12px; font-size: 0.9em; }
+    .aux-text { font-size: 1.1em; }
+    .subject-pill { padding: 4px 8px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="visual-grammar-container">
+
+  <table class="visual-table">
+    <thead>
+      <tr>
+        <th class="th-aux">
+          <span class="head-icon">🗣️</span><span class="head-text-en">AUXILIARY VERB</span>
+          <span class="head-text-es">verbo auxiliar</span>
+        </th>
+        <th class="th-sub">
+          <span class="head-icon">👤</span><span class="head-text-en">SUBJECT</span>
+          <span class="head-text-es">sujeto</span>
+        </th>
+        <th class="th-verb">
+          <span class="head-icon">⚡</span><span class="head-text-en">MAIN VERB</span>
+          <span class="head-text-es">verbo principal</span>
+        </th>
+        <th class="th-ans">
+          <span class="head-icon">🎯</span><span class="head-text-en">SHORT ANSWER</span>
+          <span class="head-text-es">respuestas cortas</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr class="card-row">
+        <td title="Pasa el ratón"><span class="aux-text">Did</span></td>
+        
+        <td><span class="subject-pill">you</span></td>
+        
+        <td>
+          <span class="verb-highlight-pill">have</span><span class="rest-sentence">any problems?</span>
+        </td>
+        
+        <td>
+          <div class="short-ans-container">
+            <div class="ans-item ans-yes">
+              <span class="ans-icon">✅</span>Yes, I <span class="ans-aux-match">did</span>.
+            </div>
+            <div class="ans-item ans-no">
+              <span class="ans-icon">❌</span>No, I <span class="ans-aux-match">didn't</span>.
+            </div>
+          </div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>
